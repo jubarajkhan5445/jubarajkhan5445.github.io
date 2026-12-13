@@ -44,4 +44,5 @@ const modal=document.getElementById('projectModal');document.querySelectorAll('.
 function closeModal(){modal.classList.remove('show');document.querySelectorAll('.door-card').forEach(c=>c.classList.remove('open'))}document.getElementById('modalClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const name=f.elements.name.value.trim();const email=f.elements.email.value.trim();const subject=f.elements.subject.value.trim();const message=f.elements.message.value.trim();const body=`Name: ${name}\nReply email: ${email}\n\n${message}`;const mailto=`mailto:jubarajkhan5445@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;document.getElementById('formNote').textContent='Your email app will open with the message ready. Please press Send there.';window.location.href=mailto;});
 </script>
+<!-- Pages rebuild trigger: 2026-12-14 -->
 </body></html>
