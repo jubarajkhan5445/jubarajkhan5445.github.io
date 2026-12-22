@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulip — Particle Art | Jubaraj Khan</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07030a;color:#f6eef2;font-family:Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%;cursor:grab}canvas.drag{cursor:grabbing}.caption{position:fixed;left:20px;bottom:22px;font-size:clamp(24px,5vw,42px);font-weight:800;pointer-events:none;text-shadow:0 2px 18px #000}.caption span{color:#ff3d7f}.hint{position:fixed;right:20px;bottom:24px;color:#9d8a96;font-size:13px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}@media(max-width:520px){.hint{display:none}}
+</style>
+</head><body>
+<canvas id="art" aria-label="Interactive glowing particle tulip bouquet"></canvas>
+<div class="caption">PARTICLE <span>TULIPS</span></div><div class="hint">Drag to rotate · move to disturb · click to scatter</div>
+<script>
+(()=>{const c=document.getElementById('art'),x=c.getContext('2d');let w,h,dpr,pts=[],yaw=0,pitch=0,drag=false,lx=0,ly=0,mx=-9999,my=-9999,scatterUntil=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function add(px,py,col,r=1){pts.push({x:px,y:py,c:col,r,phase:rand(0,6.28),ox:rand(-1,1),oy:rand(-1,1)})}
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=c.width=Math.floor(innerWidth*dpr);h=c.height=Math.floor(innerHeight*dpr);pts=[];const scale=Math.min(w,h)*.105,cx=w/2,base=h*.75;
+function line(x1,y1,x2,y2,n,col){for(let i=0;i<n;i++){let t=Math.random(),a=rand(-2,2);add(cx+(x1+(x2-x1)*t)*scale+a,base+(y1+(y2-y1)*t)*scale,[70,160+Math.random()*70,75],.8)}}
+function flower(cx0,cy0,size,palette){for(let p=0;p<6;p++){let a=p*Math.PI/3;for(let i=0;i<1500;i++){let t=Math.random(),v=rand(-1,1),spread=Math.sin(t*Math.PI)*.48,rad=v*spread*size;let xx=cx0+Math.cos(a)*rad*scale,yy=cy0-t*size*1.1*scale;let k=t<.5?t*2:(t-.5)*2;let col=palette.map((z,j)=>z*(1-k*.28)+(j===0?255:j===1?100:150)*k*.28);add(xx+rand(-1,1),yy+rand(-1,1),col,.9)}}for(let i=0;i<100;i++)add(cx0+rand(-8,8),cy0-rand(2,20),[255,220,100],1)}
+line(0,0,-.15,-3.7,1700);line(0,0,-2.1,-2.5,1400);line(0,0,2.1,-2.7,1400);
+for(let i=0;i<4;i++){let xx=rand(-.3,.3),yy=rand(-.4,.4);for(let j=0;j<800;j++){let t=Math.random(),a=rand(-1,1);add(cx+xx*scale+a*scale*.5,base-t*scale*2.6,[70,150+rand(0,70),80],.7)}}
+flower(cx,base-3.7*scale,1,[255,35,100]);flower(cx-2.1*scale,base-2.5*scale,.86,[255,110,175]);flower(cx+2.1*scale,base-2.7*scale,.8,[255,190,50])}
+resize();addEventListener('resize',resize);
+function frame(t){x.clearRect(0,0,w,h);let cx=w/2,cy=h*.48,s=Math.min(w,h)*.105;for(const p of pts){let xx=p.x-cx,yy=p.y-cy,rot=xx*Math.cos(yaw)-yy*Math.sin(yaw)*.12,py=yy+Math.sin(t*.001+p.phase)*2*dpr;let dx=rot-mx,dy=py-my,dist=Math.hypot(dx,dy);if(dist<75*dpr){rot+=dx/(dist+1)*(75*dpr-dist)*.25;py+=dy/(dist+1)*(75*dpr-dist)*.25}let a=1;if(t<scatterUntil){rot+=p.ox*45*dpr;py+=p.oy*45*dpr;a=.75}x.fillStyle='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+a+')';x.beginPath();x.arc(cx+rot,cy+py,p.r*dpr,0,Math.PI*2);x.fill()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+c.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;c.classList.add('drag');c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{mx=e.clientX*dpr;my=e.clientY*dpr;if(drag){yaw+=(e.clientX-lx)*.01;pitch+=(e.clientY-ly)*.002;lx=e.clientX;ly=e.clientY}};c.onpointerup=()=>{if(drag)scatterUntil=performance.now()+900;drag=false;c.classList.remove('drag')};c.onpointercancel=()=>{drag=false;c.classList.remove('drag')};
+})();
+</script></body></html>
